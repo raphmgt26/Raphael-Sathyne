@@ -1,0 +1,25 @@
+info:
+  name: Update Film
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:8084/films/1
+  body:
+    type: json
+    data: |-
+      {
+        "titre" : "Interstellar (Version longue)",
+        "realisateur" : "Christopher Nolan",
+        "dureeMinutes" : 175,
+        "genre" : "Science-Fiction"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

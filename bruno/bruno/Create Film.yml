@@ -1,0 +1,25 @@
+info:
+  name: Create Film
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8084/films
+  body:
+    type: json
+    data: |-
+      {
+        "titre" : "Interstellar",
+        "realisateur" : "Christopher Nolan",
+        "dureeMinutes" : 169,
+        "genre" : "Science-Fiction"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
