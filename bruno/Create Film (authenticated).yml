@@ -1,0 +1,25 @@
+info:
+  name: Create Film (authenticated)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8084/films
+  body:
+    type: json
+    data: |-
+      {
+        "titre" : "Dune",
+        "realisateur" : "Denis Villeneuve",
+        "dureeMinutes" : 155,
+        "genre" : "Science-Fiction"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

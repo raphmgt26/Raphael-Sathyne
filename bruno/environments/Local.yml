@@ -1,0 +1,4 @@
+name: Local
+variables:
+  - name: jwt_token
+    value: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjaW5lbWEuZnIiLCJyb2xlIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc5NjMwNjUzMCwiaWF0IjoxNzk2MzAyOTMwfQ.XVVczfNlfa8CRviTFM6L_CDtHXCEvR3eMq18q3jJiGo

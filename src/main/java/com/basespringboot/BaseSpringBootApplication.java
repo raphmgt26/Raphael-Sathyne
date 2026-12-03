@@ -6,11 +6,14 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.basespringboot.entity.FilmEntity;
 import com.basespringboot.entity.SeanceEntity;
+import com.basespringboot.entity.UserEntity;
 import com.basespringboot.repository.FilmRepository;
 import com.basespringboot.repository.SeanceRepository;
+import com.basespringboot.repository.UserRepository;
 
 @SpringBootApplication
 public class BaseSpringBootApplication {
@@ -20,9 +23,21 @@ public class BaseSpringBootApplication {
     }
 
     @Bean
-    public CommandLineRunner initDatabase(FilmRepository filmRepository, SeanceRepository seanceRepository) {
+    public CommandLineRunner initDatabase(
+            FilmRepository filmRepository,
+            SeanceRepository seanceRepository,
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
         return new CommandLineRunner() {
             public void run(String... args) throws Exception {
+                if (userRepository.count() == 0) {
+                    UserEntity admin = new UserEntity();
+                    admin.setEmail("admin@cinema.fr");
+                    admin.setPassword(passwordEncoder.encode("cinema2026"));
+                    admin.setRole("ROLE_ADMIN");
+                    userRepository.save(admin);
+                }
+
                 if (filmRepository.count() == 0) {
                     FilmEntity film1 = new FilmEntity();
                     film1.setTitre("Interstellar");
