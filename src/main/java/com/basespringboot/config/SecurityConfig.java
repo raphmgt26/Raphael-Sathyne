@@ -1,9 +1,10 @@
+
 package com.basespringboot.config;
+
+import java.util.Base64;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-
-import java.util.Base64;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -51,10 +52,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(@Value("${jwt.secret}") String secret) {
+    public JwtDecoder jwtDecoder(
+            @Value("${jwt.secret}") String secret) {
 
         byte[] keyBytes = Base64.getDecoder().decode(secret);
-
         SecretKey key = new SecretKeySpec(keyBytes, "HmacSHA256");
 
         return NimbusJwtDecoder.withSecretKey(key)
@@ -64,29 +65,27 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            AuthenticationManager authenticationManager) throws Exception {
+            HttpSecurity http) throws Exception {
 
         http
             .csrf(AbstractHttpConfigurer::disable)
 
-            .authenticationManager(authenticationManager)
-
             .sessionManagement(session -> session
-                    .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
 
             .authorizeHttpRequests(authorize -> authorize
-                    .requestMatchers("/auth/login").permitAll()
-                    .requestMatchers(
-                            "/swagger-ui/**",
-                            "/swagger-ui.html",
-                            "/v3/api-docs/**"
-                    ).permitAll()
-                    .anyRequest().authenticated()
+                .requestMatchers("/auth/login").permitAll()
+                .requestMatchers(
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**"
+                ).permitAll()
+                .anyRequest().authenticated()
             )
 
             .oauth2ResourceServer(oauth2 -> oauth2
-                    .jwt(jwt -> {})
+                .jwt(jwt -> {})
             );
 
         return http.build();
