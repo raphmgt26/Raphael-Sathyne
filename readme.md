@@ -85,3 +85,30 @@ La collection complète de tests CRUD est enregistrée dans le dossier `bruno/` 
 ## Gestion de projet
 
 Le suivi des tâches est organisé sur un tableau GitHub Projects structuré en trois colonnes (`Backlog`, `In progress`, `Done`) avec répartition des Issues entre les deux membres du binôme.
+
+## Nouveautés du Sprint 2
+
+### 1. Documentation interactive (Swagger / OpenAPI)
+L'interface Swagger UI est accessible au démarrage de l'application :
+* **Swagger UI :** `http://localhost:8084/swagger-ui/index.html`
+* **Spécification OpenAPI (JSON) :** `http://localhost:8084/v3/api-docs`
+
+### 2. Jeu de données initial (`CommandLineRunner`)
+Au lancement de l'application, la base de données PostgreSQL est automatiquement initialisée avec :
+* Un compte administrateur (`admin@cinema.fr` / `cinema2026`)
+* Deux films de démonstration (*Interstellar*, *Inception*) et leurs séances associées.
+
+### 3. Authentification JWT (Spring Security)
+Toutes les routes `/films/**` et `/seances/**` sont protégées par un token **Bearer JWT** :
+1. Envoyer une requête `POST /auth/login` avec le corps JSON :
+   ```json
+   {
+     "email": "admin@cinema.fr",
+     "password": "cinema2026"
+   }
+   ```
+2. Récupérer le champ `accessToken` dans la réponse et l'ajouter dans l'en-tête HTTP `Authorization: Bearer <votre_token>`.
+
+### 4. Intégration d'une API externe (TVMaze)
+* Endpoint : `GET /films/externe/{titre}` (authentifié)
+* Interroge l'API publique TVMaze ([https://api.tvmaze.com](https://api.tvmaze.com) via `RestClient` pour récupérer les informations détaillées d'une oeuvre (ex : `/films/externe/breaking%20bad`).
