@@ -19,18 +19,15 @@ import com.basespringboot.service.ExternalCinemaService;
 import com.basespringboot.service.FilmService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/films")
+@RequiredArgsConstructor
 public class FilmController {
 
     private final FilmService filmService;
     private final ExternalCinemaService externalCinemaService;
-
-    public FilmController(FilmService filmService, ExternalCinemaService externalCinemaService) {
-        this.filmService = filmService;
-        this.externalCinemaService = externalCinemaService;
-    }
 
     @GetMapping
     public ResponseEntity<List<FilmResponse>> getAllFilms() {
