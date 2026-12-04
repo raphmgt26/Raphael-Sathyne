@@ -6,6 +6,9 @@ info:
 http:
   method: POST
   url: http://localhost:8084/films
+  headers:
+    - name: ""
+      value: Bearer
   body:
     type: json
     data: |-
@@ -15,7 +18,9 @@ http:
         "dureeMinutes" : 155,
         "genre" : "Science-Fiction"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjaW5lbWEuZnIiLCJyb2xlIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc5NjM3NjU1MiwiaWF0IjoxNzk2MzcyOTUyfQ.Nh8jeHyZjmyhoMYi9KfTkjvO1nOr3rGoWX4DruVqEUk
 
 settings:
   encodeUrl: true

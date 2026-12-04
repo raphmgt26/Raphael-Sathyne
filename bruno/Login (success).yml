@@ -13,7 +13,6 @@ http:
         "email": "admin@cinema.fr",
         "password": "cinema2026"
       }
-  auth: inherit
 
 runtime:
   scripts:
